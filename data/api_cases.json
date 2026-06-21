@@ -1,0 +1,62 @@
+[
+  {
+    "case_name": "jsonplaceholder_get_user",
+    "method": "GET",
+    "path": "/users/1",
+    "expected_status_code": 200,
+    "expected_fields": [
+      {
+        "jsonpath": "$.id",
+        "expected": 1
+      },
+      {
+        "jsonpath": "$.username",
+        "expected": "Bret"
+      }
+    ],
+    "db_assertions": [
+      {
+        "sql": "SELECT username FROM users WHERE id = ?",
+        "params": [1],
+        "expected": "Bret"
+      }
+    ]
+  },
+  {
+    "case_name": "jsonplaceholder_get_post",
+    "method": "GET",
+    "path": "/posts/1",
+    "expected_status_code": 200,
+    "expected_fields": [
+      {
+        "jsonpath": "$.userId",
+        "expected": 1
+      },
+      {
+        "jsonpath": "$.id",
+        "expected": 1
+      }
+    ],
+    "db_assertions": []
+  },
+  {
+    "case_name": "github_get_public_user_octocat",
+    "method": "GET",
+    "path": "https://api.github.com/users/octocat",
+    "headers": {
+      "Accept": "application/vnd.github+json"
+    },
+    "expected_status_code": 200,
+    "expected_fields": [
+      {
+        "jsonpath": "$.login",
+        "expected": "octocat"
+      },
+      {
+        "jsonpath": "$.type",
+        "expected": "User"
+      }
+    ],
+    "db_assertions": []
+  }
+]

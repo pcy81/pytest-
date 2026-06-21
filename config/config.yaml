@@ -1,0 +1,6 @@
+env: test
+base_url: https://jsonplaceholder.typicode.com
+timeout: 10
+database:
+  type: sqlite
+  path: data/test.db

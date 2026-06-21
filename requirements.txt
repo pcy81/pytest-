@@ -1,0 +1,5 @@
+pytest==8.2.2
+requests==2.32.3
+allure-pytest==2.13.5
+PyYAML==6.0.2
+jsonpath-ng==1.6.1
